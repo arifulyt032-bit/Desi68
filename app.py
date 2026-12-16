@@ -15,6 +15,7 @@ cloudinary.config(
 )
 
 SITE_NAME = "Desi68"
+ADMIN_PIN = "Arifulmirza"
 KEY_NAME = "Arifulislam"
 
 HTML_TEMPLATE = """
@@ -163,6 +164,9 @@ def index():
 
 @app.route("/upload", methods=["POST"])
 def upload_video():
+    entered_pin = request.form.get("admin_pin", "")
+    if entered_pin != ADMIN_PIN:
+        return "শুধুমাত্র অ্যাডমিন ভিডিও আপলোড করতে পারবে।", 403    
     if "video" not in request.files:
         return redirect(url_for("index"))
     file = request.files["video"]
