@@ -9,8 +9,8 @@ app = Flask(__name__)
 # Key Name: Arifulislam
 cloudinary.config(
     cloud_name="ylwwnnwz",
-    api_key="913663574727684",
-    api_secret="XOVBpUkd670OVNNi2CTYhGkdBo8",
+    api_key="712516282792516",
+    api_secret="gnvvFl0iHA5whaSKJDrrnh33iWA",
     secure=True
 )
 
