@@ -108,10 +108,12 @@ HTML_TEMPLATE = """
       <h1><span class="brand">{{ site_name }}</span></h1>
       <div class="meta">Key: {{ key_name }} | Cloud: ylwwnnwz</div>
       <p>ভিডিও আপলোড করলে তা সরাসরি ক্লাউডে সেভ হবে—ফোনের স্টোরেজ খরচ হবে না।</p>
-      <form method="POST" action="/upload" enctype="multipart/form-data">
-        <input type="file" name="video" accept="video/*" required />
-        <button type="submit">ক্লাউডে আপলোড করুন</button>
-      </form>
+            <form method="POST" action="/upload" enctype="multipart/form-data">
+                <input type="password" name="admin_pin" placeholder="অ্যাডমিন পিন দিন" required />
+                <input type="file" name="video" accept="video/*" required />
+                <button type="submit">ক্লাউডে আপলোড করুন</button>
+            </form>
+
     </div>
 
     <input type="text" id="searchInput" class="search-box" placeholder="ভিডিও সার্চ করুন..." onkeyup="filterVideos()" />
