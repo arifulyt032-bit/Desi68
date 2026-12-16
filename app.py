@@ -168,15 +168,22 @@ def upload_video():
     file = request.files["video"]
     if file.filename == "":
         return redirect(url_for("index"))
-
     base_name = os.path.splitext(os.path.basename(file.filename))[0]
-    cloudinary.uploader.upload_large(
-        file,
-        resource_type="video",
-        folder="desi68",
-        public_id=base_name
-    )
+    temp_path = "/tmp/upload_" + os.path.basename(file.filename)
+    try:
+        file.save(temp_path)
+        cloudinary.uploader.upload_large(
+            temp_path,
+            resource_type="video",
+            folder="desi68",
+            public_id=base_name
+        )
+    finally:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
     return redirect(url_for("index"))
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
+
